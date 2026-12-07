@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fröhliche Weihnachten!</title>
-  <style>
+<style>
   body { margin: 0; height: 100vh; overflow: hidden; background: #0b1d2e;
          display: flex; align-items: center; justify-content: center; }
   .karte { position: relative; max-width: 90vw; max-height: 90vh; overflow: hidden;
@@ -19,11 +19,6 @@
   @keyframes zoom { to { transform: scale(1.1); } }
   @keyframes einblenden { from { opacity: 0; transform: translateY(20px); } }
   @keyframes fallen { to { transform: translate(30px, 110vh); } }
-           .musik { position: fixed; top: 16px; right: 16px; z-index: 10;
-         padding: 10px 18px; font: bold 1rem Georgia, serif; color: #fff;
-         background: #b3000c; border: 2px solid #fff; border-radius: 999px;
-         cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
-.musik:hover { background: #d4101e; }
 </style>
 </head>
 <body>
@@ -44,20 +39,8 @@
     f.style.animationDuration = 5 + Math.random() * 10 + 's';
     f.style.animationDelay = -Math.random() * 15 + 's';
     karte.appendChild(f);
-const musik = document.getElementById('musik');
-const knopf = document.getElementById('musikKnopf');
-knopf.addEventListener('click', () => {
-  if (musik.paused) {
-    musik.play();
-    knopf.textContent = '🔇 Musik aus';
-  } else {
-    musik.pause();
-    knopf.textContent = '🔔 Musik an';
   }
-});
-
 </script>
 </body>
-  <audio id="musik" src="jinglebells.mp3" loop></audio>
-<button class="musik" id="musikKnopf">🔔 Musik an</button>
 </html>
+
