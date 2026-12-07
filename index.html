@@ -44,12 +44,16 @@
     f.style.animationDuration = 5 + Math.random() * 10 + 's';
     f.style.animationDelay = -Math.random() * 15 + 's';
     karte.appendChild(f);
-  }   const musik = document.getElementById('musik');
+ const musik = document.getElementById('musik');
 const knopf = document.getElementById('musikKnopf');
-knopf.addEventListener('click', () => {
+knopf.addEventListener('click', async () => {
   if (musik.paused) {
-    musik.play();
-    knopf.textContent = '🔇 Musik aus';
+    try {
+      await musik.play();
+      knopf.textContent = '🔇 Musik aus';
+    } catch (fehler) {
+      knopf.textContent = '⚠️ ' + fehler.name;
+    }
   } else {
     musik.pause();
     knopf.textContent = '🔔 Musik an';
