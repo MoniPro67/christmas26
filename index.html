@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frohe Weihnachten!</title>
+<style>
+  body { margin: 0; height: 100vh; overflow: hidden; background: #0b1d2e;
+         display: flex; align-items: center; justify-content: center; }
+  .karte { position: relative; max-width: 90vw; max-height: 90vh; overflow: hidden;
+           border-radius: 12px; box-shadow: 0 0 40px rgba(0,0,0,.6); }
+  .karte img { display: block; max-width: 90vw; max-height: 90vh;
+               animation: zoom 20s ease-in-out infinite alternate; }
+  .gruss { position: absolute; bottom: 8%; width: 100%; text-align: center;
+           font: bold clamp(1.5rem, 6vw, 3.5rem) Georgia, serif; color: #fff;
+           text-shadow: 0 0 12px #c00; animation: einblenden 3s ease-out; }
+  .flocke { position: absolute; top: -5%; color: #fff; pointer-events: none;
+            animation: fallen linear infinite; }
+  @keyframes zoom { to { transform: scale(1.1); } }
+  @keyframes einblenden { from { opacity: 0; transform: translateY(20px); } }
+  @keyframes fallen { to { transform: translate(30px, 110vh); } }
+</style>
+</head>
+<body>
+  <div class="karte" id="karte">
+    <img src="foto.jpg" alt="Weihnachtsfoto">
+    <div class="gruss">Frohe Weihnachten! 🎄</div>
+  </div>
+<script>
+  const karte = document.getElementById('karte');
+  for (let i = 0; i < 60; i++) {
+    const f = document.createElement('span');
+    f.className = 'flocke';
+    f.textContent = '❄';
+    f.style.left = Math.random() * 100 + '%';
+    f.style.fontSize = 8 + Math.random() * 18 + 'px';
+    f.style.opacity = 0.4 + Math.random() * 0.6;
+    f.style.animationDuration = 5 + Math.random() * 10 + 's';
+    f.style.animationDelay = -Math.random() * 15 + 's';
+    karte.appendChild(f);
+  }
+</script>
+</body>
+</html>
