@@ -44,21 +44,18 @@
     f.style.animationDuration = 5 + Math.random() * 10 + 's';
     f.style.animationDelay = -Math.random() * 15 + 's';
     karte.appendChild(f);
- const musik = document.getElementById('musik');
+const musik = document.getElementById('musik');
 const knopf = document.getElementById('musikKnopf');
-knopf.addEventListener('click', async () => {
+knopf.addEventListener('click', () => {
   if (musik.paused) {
-    try {
-      await musik.play();
-      knopf.textContent = '🔇 Musik aus';
-    } catch (fehler) {
-      knopf.textContent = '⚠️ ' + fehler.name;
-    }
+    musik.play();
+    knopf.textContent = '🔇 Musik aus';
   } else {
     musik.pause();
     knopf.textContent = '🔔 Musik an';
   }
 });
+
 </script>
 </body>
   <audio id="musik" src="jinglebells.mp3" loop></audio>
